@@ -15,13 +15,13 @@ make build            # bin/ghoti-bench
 ```
 
 ```sh
-ghoti-bench run --ghoti-ref v0.2.0                 # downloads and verifies the release
+ghoti-bench run --ghoti-ref v0.4.0                 # downloads and verifies the release
 ghoti-bench run --ghoti-ref 90b5271                # builds that commit from source
 ghoti-bench run --ghoti-binary ./ghoti             # uses an existing binary
 ghoti-bench run --target 10.0.1.15:9090 --metrics-addr 10.0.1.15:9100 \
   --ghoti-version 0.2.0 --ghoti-commit 90b5271
 ghoti-bench scenarios                              # lists the scenarios
-ghoti-bench fetch --ghoti-ref v0.2.0 --os linux --arch arm64 --output ghoti
+ghoti-bench fetch --ghoti-ref v0.4.0 --os linux --arch arm64 --output ghoti
 ghoti-bench server-config --addr 0.0.0.0:9090      # config.yaml for every scenario
 ```
 
@@ -92,8 +92,10 @@ The script:
 2. Creates a temporary key pair and security group (SSH from your IP only,
    Ghoti and metrics only between the two instances) and launches both
    instances on Amazon Linux 2023 in one availability zone. T instances use
-   `unlimited` CPU credits (`T_CREDITS`) so the server is not throttled
-   halfway through.
+   `standard` CPU credits (`T_CREDITS`). A new T4g or T3 gets no launch
+   credits, so the server runs at its baseline CPU for the whole session,
+   which is what it can sustain. `T_CREDITS=unlimited` lets it burst at full
+   speed instead, billed as surplus credits.
 3. Starts Ghoti as a systemd unit with metrics enabled and the configuration
    from `ghoti-bench server-config`, which has the slots of every scenario so
    one server can run them all. Then it runs `ghoti-bench run --target` on

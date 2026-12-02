@@ -22,13 +22,14 @@
 #   SCENARIOS        scenarios to run one after the other on the same
 #                    instances, each into results/ec2-<time>/<scenario>/
 #                    (empty: the --scenario argument, into results/ec2-<time>/)
-#   GHOTI_REF        Ghoti release tag or commit to benchmark   (v0.2.0)
+#   GHOTI_REF        Ghoti release tag or commit to benchmark   (v0.4.0)
 #   GHOTI_REPO       Ghoti repository URL or local path for commits
 #   SERVER_TYPE      Ghoti server instance type                (t4g.micro)
 #   GENERATOR_TYPE   ghoti-bench instance type                 (c7g.xlarge)
-#   T_CREDITS        CPU credits for T instances: unlimited or standard
-#                    (unlimited, so the server is not throttled mid-run when
-#                    its credits run out; it may add a small surplus charge)
+#   T_CREDITS        CPU credits for T instances: standard or unlimited
+#                    (standard: a new T4g/T3 starts with no credits, so the
+#                    server runs at its baseline CPU, what it can sustain;
+#                    unlimited lets it burst at full speed for a surplus charge)
 #   AWS_REGION       region (AWS_DEFAULT_REGION or the CLI default)
 #   SSH_CIDR         addresses allowed to SSH in (your public IP/32)
 #   RESULTS_ROOT     local directory for the results           (results)
@@ -38,11 +39,11 @@
 
 set -euo pipefail
 
-GHOTI_REF=${GHOTI_REF:-v0.3.0}
+GHOTI_REF=${GHOTI_REF:-v0.4.0}
 GHOTI_REPO=${GHOTI_REPO:-https://github.com/dankomiocevic/ghoti}
 SERVER_TYPE=${SERVER_TYPE:-t4g.micro}
 GENERATOR_TYPE=${GENERATOR_TYPE:-c7g.xlarge}
-T_CREDITS=${T_CREDITS:-unlimited}
+T_CREDITS=${T_CREDITS:-standard}
 SCENARIOS=${SCENARIOS:-}
 RESULTS_ROOT=${RESULTS_ROOT:-results}
 KEEP=${KEEP:-0}
