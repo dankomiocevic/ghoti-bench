@@ -35,7 +35,7 @@ const usage = `Usage:
   ghoti-bench server-config [--addr HOST:PORT] [--metrics-addr HOST:PORT]
 
 Examples:
-  ghoti-bench run --ghoti-ref v0.2.0
+  ghoti-bench run --ghoti-ref v0.4.0
   ghoti-bench run --ghoti-ref 90b5271
   ghoti-bench run --ghoti-binary ./ghoti
   ghoti-bench run --target 10.0.1.15:9090 --metrics-addr 10.0.1.15:9100
